@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.samsung.life.model
+  configuration:
+    map-underscore-to-camel-case: true
+
+# Cobrowse.io 설정
+cobrowse:
+  api-key: YOUR_COBROWSE_API_KEY
+  license-key: YOUR_COBROWSE_LICENSE_KEY
+
+# CORS 설정
+cors:
+  allowed-origins: http://localhost:5173

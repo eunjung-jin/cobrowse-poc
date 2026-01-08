@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.samsung.life.mapper.InsuranceProductMapper">
+
+    <resultMap id="productResultMap" type="InsuranceProduct">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="category" column="category"/>
+        <result property="description" column="description"/>
+        <result property="monthlyPremium" column="monthly_premium"/>
+        <result property="coverageAmount" column="coverage_amount"/>
+        <result property="imageUrl" column="image_url"/>
+        <result property="features" column="features"/>
+        <result property="isPopular" column="is_popular"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="productResultMap">
+        SELECT id, name, category, description, monthly_premium, coverage_amount,
+               image_url, features, is_popular
+        FROM insurance_products
+        ORDER BY id
+    </select>
+
+    <select id="findById" resultMap="productResultMap">
+        SELECT id, name, category, description, monthly_premium, coverage_amount,
+               image_url, features, is_popular
+        FROM insurance_products
+        WHERE id = #{id}
+    </select>
+
+    <select id="findByCategory" resultMap="productResultMap">
+        SELECT id, name, category, description, monthly_premium, coverage_amount,
+               image_url, features, is_popular
+        FROM insurance_products
+        WHERE category = #{category}
+        ORDER BY id
+    </select>
+
+    <select id="findPopular" resultMap="productResultMap">
+        SELECT id, name, category, description, monthly_premium, coverage_amount,
+               image_url, features, is_popular
+        FROM insurance_products
+        WHERE is_popular = true
+        ORDER BY id
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO insurance_products (name, category, description, monthly_premium,
+                                        coverage_amount, image_url, features, is_popular)
+        VALUES (#{name}, #{category}, #{description}, #{monthlyPremium},
+                #{coverageAmount}, #{imageUrl}, #{features}, #{isPopular})
+    </insert>
+
+    <update id="update">
+        UPDATE insurance_products
+        SET name = #{name},
+            category = #{category},
+            description = #{description},
+            monthly_premium = #{monthlyPremium},
+            coverage_amount = #{coverageAmount},
+            image_url = #{imageUrl},
+            features = #{features},
+            is_popular = #{isPopular}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM insurance_products WHERE id = #{id}
+    </delete>
+
+</mapper>

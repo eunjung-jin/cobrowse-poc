@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.samsung.life.mapper.ConsultationRequestMapper">
+
+    <resultMap id="consultationResultMap" type="ConsultationRequest">
+        <id property="id" column="id"/>
+        <result property="customerName" column="customer_name"/>
+        <result property="phoneNumber" column="phone_number"/>
+        <result property="email" column="email"/>
+        <result property="productCategory" column="product_category"/>
+        <result property="inquiryContent" column="inquiry_content"/>
+        <result property="status" column="status"/>
+        <result property="cobrowseSessionId" column="cobrowse_session_id"/>
+        <result property="cobrowseSessionCode" column="cobrowse_session_code"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="consultationResultMap">
+        SELECT id, customer_name, phone_number, email, product_category, inquiry_content,
+               status, cobrowse_session_id, cobrowse_session_code, created_at, updated_at
+        FROM consultation_requests
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findById" resultMap="consultationResultMap">
+        SELECT id, customer_name, phone_number, email, product_category, inquiry_content,
+               status, cobrowse_session_id, cobrowse_session_code, created_at, updated_at
+        FROM consultation_requests
+        WHERE id = #{id}
+    </select>
+
+    <select id="findByStatus" resultMap="consultationResultMap">
+        SELECT id, customer_name, phone_number, email, product_category, inquiry_content,
+               status, cobrowse_session_id, cobrowse_session_code, created_at, updated_at
+        FROM consultation_requests
+        WHERE status = #{status}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findBySessionCode" resultMap="consultationResultMap">
+        SELECT id, customer_name, phone_number, email, product_category, inquiry_content,
+               status, cobrowse_session_id, cobrowse_session_code, created_at, updated_at
+        FROM consultation_requests
+        WHERE cobrowse_session_code = #{sessionCode}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consultation_requests (customer_name, phone_number, email, product_category,
+                                           inquiry_content, status, cobrowse_session_code, created_at)
+        VALUES (#{customerName}, #{phoneNumber}, #{email}, #{productCategory},
+                #{inquiryContent}, #{status}, #{cobrowseSessionCode}, #{createdAt})
+    </insert>
+
+    <update id="update">
+        UPDATE consultation_requests
+        SET customer_name = #{customerName},
+            phone_number = #{phoneNumber},
+            email = #{email},
+            product_category = #{productCategory},
+            inquiry_content = #{inquiryContent},
+            status = #{status},
+            cobrowse_session_id = #{cobrowseSessionId},
+            cobrowse_session_code = #{cobrowseSessionCode},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE consultation_requests
+        SET status = #{status},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateCobrowseSession">
+        UPDATE consultation_requests
+        SET cobrowse_session_id = #{sessionId},
+            status = 'IN_PROGRESS',
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>
